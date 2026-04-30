@@ -70,7 +70,10 @@ export default function Chat() {
   const { email } = useAuth()
   const messagesEndRef = useRef(null)
 
-  const userId = email?.replace('@', '_').replace('.', '_') || 'default'
+  // BUG FIX: replaceAll (not replace) — replace replaces only the FIRST match
+  const userId = email
+    ? email.replaceAll('@', '_at_').replaceAll('.', '_')
+    : 'default'
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })

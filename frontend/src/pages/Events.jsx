@@ -186,7 +186,7 @@ export default function Events() {
                       <span style={{ fontSize: 12, color: 'var(--text-dim)' }}>{Math.min(attendees, 100)}/100 spots</span>
                     </div>
                     <div style={{ height: 4, background: 'rgba(255,255,255,0.04)', borderRadius: 2 }}>
-                      <div style={{ width: `${Math.min(attendees, 100)}%`, height: '100%', background: 'var(--grad-green)', borderRadius: 2, transition: 'width 0.5s' }} />
+                      <div style={{ width: `${Math.min(attendees, 100)}%`, height: '100%', background: 'var(--grad-primary)', borderRadius: 2, transition: 'width 0.5s' }} />
                     </div>
                   </div>
 

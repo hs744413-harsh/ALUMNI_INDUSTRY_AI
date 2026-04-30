@@ -140,7 +140,7 @@ export default function Jobs() {
               <div style={{ display: 'flex', gap: 14, marginBottom: 14 }}>
                 <div style={{
                   width: 48, height: 48, borderRadius: 14,
-                  background: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.15)',
+                  background: 'rgba(255,153,51,0.10)', border: '1px solid rgba(255,153,51,0.18)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 22, flexShrink: 0
                 }}>
@@ -151,7 +151,7 @@ export default function Jobs() {
                     <div style={{ fontWeight: 700, fontSize: 17, letterSpacing: '-0.2px' }}>{job.title}</div>
                     {isNew(job) && <span className="badge badge-pink" style={{ fontSize: 9 }}>NEW</span>}
                   </div>
-                  <div style={{ color: 'var(--accent-blue)', fontSize: 14, fontWeight: 600 }}>{job.company}</div>
+                  <div style={{ color: 'var(--accent-saffron)', fontSize: 14, fontWeight: 600 }}>{job.company}</div>
                 </div>
               </div>
 
@@ -173,7 +173,7 @@ export default function Jobs() {
                 {job.description}
               </p>
               {job.description.length > 150 && (
-                <button className="btn-ghost" style={{ fontSize: 12, color: 'var(--accent-blue)', marginBottom: 12, padding: 0, cursor: 'pointer', background: 'none', border: 'none', fontFamily: 'inherit', fontWeight: 600 }}
+                <button className="btn-ghost" style={{ fontSize: 12, color: 'var(--accent-saffron)', marginBottom: 12, padding: 0, cursor: 'pointer', background: 'none', border: 'none', fontFamily: 'inherit', fontWeight: 600 }}
                   onClick={() => setExpandedId(expanded ? null : job.id)}>
                   {expanded ? 'Show less ↑' : 'Read more ↓'}
                 </button>

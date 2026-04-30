@@ -18,10 +18,10 @@ function NetworkGraph({ data }) {
       .attr('width', W)
       .attr('height', H)
 
-    // Background gradient
+    // Gradient defs
     const defs = svg.append('defs')
     const gradient = defs.append('radialGradient').attr('id', 'bg-grad')
-    gradient.append('stop').attr('offset', '0%').attr('stop-color', 'rgba(59,130,246,0.05)')
+    gradient.append('stop').attr('offset', '0%').attr('stop-color', 'rgba(255,153,51,0.05)')
     gradient.append('stop').attr('offset', '100%').attr('stop-color', 'transparent')
     svg.append('rect').attr('width', W).attr('height', H).attr('fill', 'url(#bg-grad)')
 
@@ -32,14 +32,14 @@ function NetworkGraph({ data }) {
 
     const link = svg.append('g').selectAll('line')
       .data(data.links).join('line')
-      .attr('stroke', 'rgba(59,130,246,0.12)')
+      .attr('stroke', 'rgba(255,153,51,0.14)')
       .attr('stroke-width', 1.5)
 
     const node = svg.append('g').selectAll('circle')
       .data(data.nodes).join('circle')
       .attr('r', d => d.group === 'company' ? 14 : 9)
-      .attr('fill', d => d.group === 'company' ? '#f59e0b' : '#3b82f6')
-      .attr('stroke', d => d.group === 'company' ? 'rgba(245,158,11,0.3)' : 'rgba(59,130,246,0.3)')
+      .attr('fill', d => d.group === 'company' ? '#138808' : '#FF9933')
+      .attr('stroke', d => d.group === 'company' ? 'rgba(19,136,8,0.4)' : 'rgba(255,153,51,0.4)')
       .attr('stroke-width', 3)
       .style('cursor', 'pointer')
       .call(d3.drag()
@@ -197,11 +197,11 @@ export default function AlumniNetwork() {
         <div className="graph-container" style={{ marginBottom: 24 }}>
           <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--border)', display: 'flex', gap: 20, fontSize: 13, alignItems: 'center' }}>
             <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#3b82f6', display: 'inline-block' }} />
+              <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#FF9933', display: 'inline-block' }} />
               Alumni
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#f59e0b', display: 'inline-block' }} />
+              <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#138808', display: 'inline-block' }} />
               Company
             </span>
             <span style={{ color: 'var(--text-dim)', marginLeft: 'auto' }}>Drag nodes to explore</span>
@@ -236,7 +236,7 @@ export default function AlumniNetwork() {
                   </div>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontWeight: 700, fontSize: 16, letterSpacing: '-0.2px' }}>{a.name}</div>
-                    <div style={{ fontSize: 13, color: 'var(--accent-blue)', fontWeight: 500 }}>{a.company}</div>
+                    <div style={{ fontSize: 13, color: 'var(--accent-saffron)', fontWeight: 500 }}>{a.company}</div>
                   </div>
                 </div>
                 <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 10, display: 'flex', gap: 12 }}>

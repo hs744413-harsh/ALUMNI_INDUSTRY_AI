@@ -1,51 +1,74 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
-/* ── Design Tokens ─────────────────────────────────────────── */
+/* ── Design Tokens — Indian Flag Palette ────────────────────── */
+/*    Saffron #FF9933 · Green #138808 · Navy #000080            */
 :root {
-  --bg-primary:    #060911;
-  --bg-secondary:  #0c1220;
-  --bg-tertiary:   #111827;
+  /* Backgrounds — deep navy-black tint */
+  --bg-primary:    #06090f;
+  --bg-secondary:  #0a1020;
+  --bg-tertiary:   #0f172a;
   --bg-card:       rgba(255,255,255,0.03);
-  --bg-card-hover: rgba(255,255,255,0.06);
-  --bg-glass:      rgba(12,18,32,0.8);
-  --border:        rgba(255,255,255,0.06);
-  --border-hover:  rgba(99,179,237,0.35);
-  --border-active: rgba(59,130,246,0.5);
+  --bg-card-hover: rgba(255,153,51,0.05);
+  --bg-glass:      rgba(10,16,32,0.85);
+  --border:        rgba(255,255,255,0.07);
+  --border-hover:  rgba(255,153,51,0.35);  /* saffron border on hover */
+  --border-active: rgba(255,153,51,0.55);
 
-  --accent-blue:   #3b82f6;
-  --accent-purple: #8b5cf6;
-  --accent-cyan:   #06b6d4;
-  --accent-green:  #10b981;
-  --accent-orange: #f59e0b;
-  --accent-pink:   #ec4899;
-  --accent-red:    #ef4444;
+  /* ── Indian Flag Accent Colors ───────────────────────────── */
+  --accent-saffron:  #FF9933;   /* Primary — Indian Saffron    */
+  --accent-saffron2: #FF6B00;   /* Deep saffron variant        */
+  --accent-green:    #138808;   /* Secondary — India Green     */
+  --accent-green2:   #22c55e;   /* Lighter green for readability */
+  --accent-navy:     #3b5bdb;   /* Navy blue — readable variant */
+  --accent-white:    #f8f9ff;   /* Ashoka white                */
+  --accent-chakra:   #06b6d4;   /* Ashoka Chakra blue          */
 
-  --grad-blue:     linear-gradient(135deg, #3b82f6, #8b5cf6);
-  --grad-cyan:     linear-gradient(135deg, #06b6d4, #3b82f6);
-  --grad-green:    linear-gradient(135deg, #10b981, #06b6d4);
-  --grad-orange:   linear-gradient(135deg, #f59e0b, #ec4899);
-  --grad-purple:   linear-gradient(135deg, #8b5cf6, #ec4899);
-  --grad-mesh:     radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.08) 0%, transparent 50%),
-                   radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.06) 0%, transparent 50%),
-                   radial-gradient(ellipse at 40% 80%, rgba(6,182,212,0.05) 0%, transparent 50%);
+  /* Legacy aliases (keep pages working without touching every file) */
+  --accent-blue:   #FF9933;     /* was blue  → now saffron     */
+  --accent-purple: #FF6B00;     /* was purple→ now deep saffron */
+  --accent-cyan:   #22c55e;     /* was cyan  → now green       */
+  --accent-orange: #FF9933;     /* was amber → now saffron     */
+  --accent-pink:   #f472b6;     /* kept for variety            */
+  --accent-red:    #ef4444;     /* error red unchanged         */
 
+  /* ── Gradients ───────────────────────────────────────────── */
+  --grad-primary:  linear-gradient(135deg, #FF9933, #FF6B00);       /* Saffron */
+  --grad-green:    linear-gradient(135deg, #138808, #22c55e);       /* Green   */
+  --grad-india:    linear-gradient(135deg, #FF9933 0%, #ffffff 50%, #138808 100%); /* Tiranga */
+  --grad-blue:     linear-gradient(135deg, #FF9933, #FF6B00);       /* compat  */
+  --grad-cyan:     linear-gradient(135deg, #138808, #22c55e);       /* compat  */
+  --grad-orange:   linear-gradient(135deg, #FF9933, #ec4899);
+  --grad-purple:   linear-gradient(135deg, #FF6B00, #FF9933);
+
+  /* Subtle ambient mesh — saffron + green + navy */
+  --grad-mesh:
+    radial-gradient(ellipse at 15% 50%, rgba(255,153,51,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(19,136,8,0.05)   0%, transparent 55%),
+    radial-gradient(ellipse at 45% 85%, rgba(59,91,219,0.06)  0%, transparent 55%);
+
+  /* ── Typography ──────────────────────────────────────────── */
   --text-primary:  #f1f5f9;
   --text-secondary:#cbd5e1;
   --text-muted:    #94a3b8;
   --text-dim:      #475569;
 
+  /* ── Layout ──────────────────────────────────────────────── */
   --sidebar-width: 260px;
   --radius:        12px;
   --radius-lg:     16px;
   --radius-xl:     20px;
+
+  /* ── Shadows ─────────────────────────────────────────────── */
   --shadow:        0 8px 32px rgba(0,0,0,0.5);
   --shadow-lg:     0 20px 60px rgba(0,0,0,0.6);
-  --shadow-glow:   0 0 30px rgba(59,130,246,0.12);
+  --shadow-glow:   0 0 30px rgba(255,153,51,0.15);  /* saffron glow */
+  --shadow-green:  0 0 20px rgba(19,136,8,0.12);
   --shadow-card:   0 4px 24px rgba(0,0,0,0.3);
 
-  --transition:    all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition:      all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-fast: all 0.15s ease;
 }
+
 
 /* ── Reset ─────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -111,20 +134,29 @@ body {
 
 .sidebar-logo .logo-icon {
   width: 40px; height: 40px;
-  background: var(--grad-blue);
+  background: var(--grad-primary);
   border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
   font-size: 20px;
-  box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+  box-shadow: 0 4px 16px rgba(255,153,51,0.35);
 }
 
 .sidebar-logo span {
   font-size: 17px;
   font-weight: 800;
-  background: var(--grad-blue);
+  background: var(--grad-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: -0.3px;
+}
+
+/* India flag stripe — thin Tiranga accent under logo */
+.india-stripe {
+  height: 3px;
+  background: linear-gradient(90deg, #FF9933 33.3%, #ffffff 33.3% 66.6%, #138808 66.6%);
+  border-radius: 999px;
+  margin: 0 14px 16px;
+  opacity: 0.6;
 }
 
 .nav-item {
@@ -150,11 +182,11 @@ body {
 }
 
 .nav-item.active {
-  color: var(--accent-blue);
-  background: rgba(59,130,246,0.1);
-  border: 1px solid rgba(59,130,246,0.2);
+  color: var(--accent-saffron);
+  background: rgba(255,153,51,0.1);
+  border: 1px solid rgba(255,153,51,0.25);
   font-weight: 600;
-  box-shadow: 0 0 20px rgba(59,130,246,0.08);
+  box-shadow: 0 0 20px rgba(255,153,51,0.08);
 }
 
 .nav-item.active::before {
@@ -165,7 +197,7 @@ body {
   transform: translateY(-50%);
   width: 3px;
   height: 24px;
-  background: var(--grad-blue);
+  background: var(--grad-primary);
   border-radius: 0 4px 4px 0;
 }
 
@@ -189,11 +221,11 @@ body {
 
 .user-avatar {
   width: 34px; height: 34px;
-  background: var(--grad-blue);
+  background: var(--grad-primary);
   border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
   font-size: 14px; font-weight: 700;
-  box-shadow: 0 2px 8px rgba(59,130,246,0.3);
+  box-shadow: 0 2px 8px rgba(255,153,51,0.3);
 }
 
 .user-email {
@@ -271,7 +303,7 @@ body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(135deg, rgba(59,130,246,0.08) 0%, transparent 60%);
+  background: linear-gradient(135deg, rgba(255,153,51,0.06) 0%, transparent 60%);
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;
@@ -376,7 +408,7 @@ body {
 .page-header h1 {
   font-size: 32px;
   font-weight: 800;
-  background: var(--grad-blue);
+  background: var(--grad-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: -0.5px;
@@ -391,8 +423,8 @@ body {
 
 /* ── Hero Section ──────────────────────────────────────────── */
 .hero-banner {
-  background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(139,92,246,0.08), rgba(6,182,212,0.06));
-  border: 1px solid rgba(59,130,246,0.15);
+  background: linear-gradient(135deg, rgba(255,153,51,0.10), rgba(19,136,8,0.06), rgba(59,91,219,0.05));
+  border: 1px solid rgba(255,153,51,0.18);
   border-radius: var(--radius-xl);
   padding: 36px 40px;
   margin-bottom: 32px;
@@ -406,7 +438,7 @@ body {
   position: absolute;
   top: -50%; right: -20%;
   width: 400px; height: 400px;
-  background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255,153,51,0.18) 0%, transparent 70%);
   animation: gentlePulse 6s ease-in-out infinite;
   pointer-events: none;
 }
@@ -416,7 +448,7 @@ body {
   position: absolute;
   bottom: -40%; left: -10%;
   width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(19,136,8,0.12) 0%, transparent 70%);
   animation: gentlePulse 8s ease-in-out infinite 2s;
   pointer-events: none;
 }
@@ -424,7 +456,7 @@ body {
 .hero-banner h1 {
   font-size: 36px;
   font-weight: 900;
-  background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 100%);
+  background: linear-gradient(135deg, #FF9933 0%, #f1f5f9 60%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: -0.5px;
@@ -458,15 +490,15 @@ body {
 }
 
 .btn-primary {
-  background: var(--grad-blue);
-  color: white;
-  box-shadow: 0 2px 12px rgba(59,130,246,0.25);
+  background: var(--grad-primary);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(255,153,51,0.30);
 }
 
 .btn-primary:hover {
   opacity: 0.92;
   transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(59,130,246,0.35);
+  box-shadow: 0 6px 24px rgba(255,153,51,0.42);
 }
 
 .btn-primary:active {
@@ -480,9 +512,9 @@ body {
 }
 
 .btn-outline:hover {
-  border-color: var(--accent-blue);
-  background: rgba(59,130,246,0.06);
-  color: var(--accent-blue);
+  border-color: var(--accent-saffron);
+  background: rgba(255,153,51,0.07);
+  color: var(--accent-saffron);
 }
 
 .btn-danger {
@@ -524,9 +556,9 @@ body {
 }
 
 .input:focus {
-  border-color: var(--accent-blue);
-  background: rgba(59,130,246,0.04);
-  box-shadow: 0 0 0 3px rgba(59,130,246,0.08);
+  border-color: var(--accent-saffron);
+  background: rgba(255,153,51,0.04);
+  box-shadow: 0 0 0 3px rgba(255,153,51,0.10);
 }
 
 .input::placeholder { color: var(--text-dim); }
@@ -578,13 +610,17 @@ body {
   letter-spacing: 0.5px;
 }
 
-.badge-blue   { background: rgba(59,130,246,0.12);  color: #60a5fa; border: 1px solid rgba(59,130,246,0.2); }
-.badge-purple { background: rgba(139,92,246,0.12);  color: #a78bfa; border: 1px solid rgba(139,92,246,0.2); }
-.badge-green  { background: rgba(16,185,129,0.12);  color: #34d399; border: 1px solid rgba(16,185,129,0.2); }
-.badge-orange { background: rgba(245,158,11,0.12);  color: #fbbf24; border: 1px solid rgba(245,158,11,0.2); }
-.badge-cyan   { background: rgba(6,182,212,0.12);   color: #22d3ee; border: 1px solid rgba(6,182,212,0.2); }
-.badge-pink   { background: rgba(236,72,153,0.12);  color: #f472b6; border: 1px solid rgba(236,72,153,0.2); }
-.badge-red    { background: rgba(239,68,68,0.12);   color: #fca5a5; border: 1px solid rgba(239,68,68,0.2); }
+/* Indian flag inspired badge palette */
+.badge-blue     { background: rgba(255,153,51,0.12);  color: #FF9933; border: 1px solid rgba(255,153,51,0.25); } /* saffron */
+.badge-saffron  { background: rgba(255,153,51,0.12);  color: #FF9933; border: 1px solid rgba(255,153,51,0.25); }
+.badge-purple   { background: rgba(255,107,0,0.12);   color: #FF6B00; border: 1px solid rgba(255,107,0,0.25);  } /* deep saffron */
+.badge-green    { background: rgba(19,136,8,0.12);    color: #22c55e; border: 1px solid rgba(19,136,8,0.25);   } /* India green */
+.badge-orange   { background: rgba(255,153,51,0.12);  color: #FF9933; border: 1px solid rgba(255,153,51,0.2);  }
+.badge-cyan     { background: rgba(19,136,8,0.12);    color: #22c55e; border: 1px solid rgba(19,136,8,0.2);    }
+.badge-pink     { background: rgba(236,72,153,0.12);  color: #f472b6; border: 1px solid rgba(236,72,153,0.2);  }
+.badge-red      { background: rgba(239,68,68,0.12);   color: #fca5a5; border: 1px solid rgba(239,68,68,0.2);   }
+.badge-navy     { background: rgba(59,91,219,0.12);   color: #818cf8; border: 1px solid rgba(59,91,219,0.25);  }
+.badge-india    { background: linear-gradient(90deg,rgba(255,153,51,0.15),rgba(19,136,8,0.15)); color: #FF9933; border: 1px solid rgba(255,153,51,0.3); }
 
 /* ── Search Bar ────────────────────────────────────────────── */
 .search-bar {
@@ -619,9 +655,9 @@ body {
 }
 
 .filter-pill:hover, .filter-pill.active {
-  background: rgba(59,130,246,0.1);
-  border-color: rgba(59,130,246,0.3);
-  color: var(--accent-blue);
+  background: rgba(255,153,51,0.10);
+  border-color: rgba(255,153,51,0.35);
+  color: var(--accent-saffron);
 }
 
 /* ── Modal ─────────────────────────────────────────────────── */
@@ -802,7 +838,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(59,130,246,0.04) 0%, transparent 60%);
+  background: linear-gradient(135deg, rgba(255,153,51,0.05) 0%, transparent 60%);
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -812,8 +848,8 @@ body {
 }
 
 .drop-zone:hover, .drop-zone.drag-over {
-  border-color: var(--accent-blue);
-  background: rgba(59,130,246,0.03);
+  border-color: var(--accent-saffron);
+  background: rgba(255,153,51,0.03);
   transform: translateY(-2px);
 }
 
@@ -840,8 +876,8 @@ body {
   position: relative;
 }
 
-.progress-step.active { color: var(--accent-blue); }
-.progress-step.done   { color: var(--accent-green); }
+.progress-step.active { color: var(--accent-saffron); }
+.progress-step.done   { color: var(--accent-green2); }
 
 .progress-step-num {
   width: 28px; height: 28px;
@@ -854,16 +890,16 @@ body {
 }
 
 .progress-step.active .progress-step-num {
-  background: rgba(59,130,246,0.15);
-  border-color: var(--accent-blue);
-  color: var(--accent-blue);
-  box-shadow: 0 0 12px rgba(59,130,246,0.2);
+  background: rgba(255,153,51,0.15);
+  border-color: var(--accent-saffron);
+  color: var(--accent-saffron);
+  box-shadow: 0 0 12px rgba(255,153,51,0.25);
 }
 
 .progress-step.done .progress-step-num {
-  background: rgba(16,185,129,0.15);
-  border-color: var(--accent-green);
-  color: var(--accent-green);
+  background: rgba(19,136,8,0.15);
+  border-color: var(--accent-green2);
+  color: var(--accent-green2);
 }
 
 .progress-step-line {
@@ -872,7 +908,7 @@ body {
   background: var(--border);
 }
 
-.progress-step-line.active { background: var(--accent-blue); }
+.progress-step-line.active { background: var(--accent-saffron); }
 
 /* ── Network Graph ─────────────────────────────────────────── */
 .graph-container {
@@ -901,8 +937,8 @@ body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: var(--accent-blue);
-  background: rgba(59,130,246,0.1);
+  color: var(--accent-saffron);
+  background: rgba(255,153,51,0.10);
   width: 100%;
   text-align: center;
   padding: 2px 0;
@@ -938,7 +974,7 @@ body {
 .countdown-value {
   font-size: 18px;
   font-weight: 800;
-  color: var(--accent-cyan);
+  color: var(--accent-saffron);
   line-height: 1;
 }
 
@@ -966,7 +1002,7 @@ body {
   display: inline-block;
   width: 20px; height: 20px;
   border: 2px solid rgba(255,255,255,0.1);
-  border-top-color: var(--accent-blue);
+  border-top-color: var(--accent-saffron);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -976,18 +1012,18 @@ body {
   display: inline-flex;
   align-items: center;
   padding: 4px 10px;
-  background: rgba(99,179,237,0.08);
-  border: 1px solid rgba(99,179,237,0.15);
+  background: rgba(255,153,51,0.08);
+  border: 1px solid rgba(255,153,51,0.18);
   border-radius: 999px;
   font-size: 11px;
-  color: #63b3ed;
+  color: #FF9933;
   font-weight: 600;
   margin: 2px;
   transition: var(--transition-fast);
 }
 
 .skill-tag:hover {
-  background: rgba(99,179,237,0.15);
+  background: rgba(255,153,51,0.16);
   transform: translateY(-1px);
 }
 
@@ -1009,8 +1045,8 @@ body {
 }
 
 .alert-error   { background: rgba(239,68,68,0.08);   border: 1px solid rgba(239,68,68,0.15);   color: #fca5a5; }
-.alert-success { background: rgba(16,185,129,0.08);  border: 1px solid rgba(16,185,129,0.15);  color: #6ee7b7; }
-.alert-info    { background: rgba(59,130,246,0.08);  border: 1px solid rgba(59,130,246,0.15);  color: #93c5fd; }
+.alert-success { background: rgba(19,136,8,0.08);    border: 1px solid rgba(19,136,8,0.15);    color: #6ee7b7; }
+.alert-info    { background: rgba(255,153,51,0.08);  border: 1px solid rgba(255,153,51,0.15);  color: #FF9933; }
 
 /* ── Section Header ────────────────────────────────────────── */
 .section-header {
@@ -1078,7 +1114,7 @@ body {
 .sparkline-bar {
   width: 4px;
   border-radius: 2px;
-  background: var(--grad-blue);
+  background: var(--grad-primary);
   transition: height 0.3s ease;
   min-height: 2px;
 }
@@ -1113,7 +1149,7 @@ body {
   content: '';
   position: absolute;
   width: 700px; height: 700px;
-  background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(255,153,51,0.12) 0%, transparent 65%);
   top: -250px; right: -250px;
   pointer-events: none;
   animation: gentlePulse 8s ease-in-out infinite;
@@ -1123,7 +1159,7 @@ body {
   content: '';
   position: absolute;
   width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(19,136,8,0.10) 0%, transparent 65%);
   bottom: -150px; left: -150px;
   pointer-events: none;
   animation: gentlePulse 10s ease-in-out infinite 3s;
@@ -1160,20 +1196,20 @@ body {
 
 .auth-logo .logo-circle {
   width: 60px; height: 60px;
-  background: var(--grad-blue);
+  background: var(--grad-primary);
   border-radius: 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 30px;
   margin-bottom: 16px;
-  box-shadow: 0 8px 32px rgba(59,130,246,0.3);
+  box-shadow: 0 8px 32px rgba(255,153,51,0.32);
 }
 
 .auth-logo h1 {
   font-size: 28px;
   font-weight: 900;
-  background: var(--grad-blue);
+  background: var(--grad-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   letter-spacing: -0.5px;
@@ -1206,9 +1242,9 @@ body {
 }
 
 .auth-tab.active {
-  background: var(--grad-blue);
+  background: var(--grad-primary);
   color: white;
-  box-shadow: 0 2px 12px rgba(59,130,246,0.3);
+  box-shadow: 0 2px 12px rgba(255,153,51,0.35);
 }
 
 .auth-features {

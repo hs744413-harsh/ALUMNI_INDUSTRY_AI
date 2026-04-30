@@ -62,17 +62,17 @@ export default function Dashboard() {
   }
 
   const statCards = [
-    { label: 'Alumni',  value: stats?.counts?.alumni,  icon: '🎓', color: '#3b82f6', bg: 'rgba(59,130,246,0.12)' },
-    { label: 'Jobs',    value: stats?.counts?.jobs,    icon: '💼', color: '#10b981', bg: 'rgba(16,185,129,0.12)' },
-    { label: 'Events',  value: stats?.counts?.events,  icon: '📅', color: '#f59e0b', bg: 'rgba(245,158,11,0.12)' },
-    { label: 'Users',   value: stats?.counts?.users,   icon: '👤', color: '#8b5cf6', bg: 'rgba(139,92,246,0.12)' },
+    { label: 'Alumni',  value: stats?.counts?.alumni,  icon: '🎓', color: '#FF9933', bg: 'rgba(255,153,51,0.12)' },
+    { label: 'Jobs',    value: stats?.counts?.jobs,    icon: '💼', color: '#22c55e', bg: 'rgba(19,136,8,0.12)'   },
+    { label: 'Events',  value: stats?.counts?.events,  icon: '📅', color: '#818cf8', bg: 'rgba(59,91,219,0.12)'  },
+    { label: 'Users',   value: stats?.counts?.users,   icon: '👤', color: '#FF6B00', bg: 'rgba(255,107,0,0.12)'  },
   ]
 
   const quickLinks = [
-    { to: '/alumni', icon: '🎓', label: 'Search Alumni',  desc: 'Find mentors & connections',        badge: 'Popular' },
-    { to: '/chat',   icon: '🤖', label: 'AI Assistant',   desc: 'Chat with AlumniSphere AI',         badge: 'AI' },
-    { to: '/resume', icon: '📄', label: 'Resume AI',      desc: 'Get career advice from your resume', badge: 'New' },
-    { to: '/jobs',   icon: '💼', label: 'Jobs Board',     desc: 'Explore opportunities',              badge: `${stats?.counts?.jobs ?? 0} Jobs` },
+    { to: '/alumni', icon: '🎓', label: 'Search Alumni',  desc: 'Find mentors & connections',        badge: 'Popular',                    badgeCls: 'badge-saffron' },
+    { to: '/chat',   icon: '🤖', label: 'AI Assistant',   desc: 'Chat with AlumniSphere AI',         badge: 'AI',                         badgeCls: 'badge-green'   },
+    { to: '/resume', icon: '📄', label: 'Resume AI',      desc: 'Get career advice from your resume', badge: 'New',                        badgeCls: 'badge-navy'    },
+    { to: '/jobs',   icon: '💼', label: 'Jobs Board',     desc: 'Explore opportunities',              badge: `${stats?.counts?.jobs ?? 0} Jobs`, badgeCls: 'badge-saffron' },
   ]
 
   return (
@@ -104,18 +104,18 @@ export default function Dashboard() {
         <h2>⚡ Quick Actions</h2>
       </div>
       <div className="grid-2" style={{ marginBottom: 32 }}>
-        {quickLinks.map(({ to, icon, label, desc, badge }) => (
+        {quickLinks.map(({ to, icon, label, desc, badge, badgeCls }) => (
           <Link key={to} to={to} style={{ textDecoration: 'none' }}>
             <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
               <div style={{ fontSize: 36, width: 52, height: 52, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{icon}</div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 700, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
                   {label}
-                  <span className="badge badge-blue" style={{ fontSize: 9 }}>{badge}</span>
+                  <span className={`badge ${badgeCls}`} style={{ fontSize: 9 }}>{badge}</span>
                 </div>
                 <div style={{ color: 'var(--text-muted)', fontSize: 13, marginTop: 2 }}>{desc}</div>
               </div>
-              <span style={{ color: 'var(--text-dim)', fontSize: 18 }}>→</span>
+              <span style={{ color: 'var(--accent-saffron)', fontSize: 18, opacity: 0.7 }}>→</span>
             </div>
           </Link>
         ))}
@@ -133,7 +133,7 @@ export default function Dashboard() {
             {stats.recent_alumni?.length === 0 && <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>No alumni yet.</p>}
             {stats.recent_alumni?.map((a, i) => (
               <div key={a.id} className="activity-item" style={{ animationDelay: `${i * 0.05}s` }}>
-                <div className="activity-dot" style={{ background: '#3b82f6', color: '#3b82f6' }} />
+                <div className="activity-dot" style={{ background: '#FF9933', color: '#FF9933' }} />
                 <div style={{ flex: 1 }}>
                   <div style={{ fontWeight: 600, fontSize: 14 }}>{a.name}</div>
                   <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{a.company} · Batch {a.batch}</div>
@@ -151,7 +151,7 @@ export default function Dashboard() {
             {stats.recent_jobs?.length === 0 && <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>No jobs yet.</p>}
             {stats.recent_jobs?.map((j, i) => (
               <div key={j.id} className="activity-item" style={{ animationDelay: `${i * 0.05}s` }}>
-                <div className="activity-dot" style={{ background: '#10b981', color: '#10b981' }} />
+                <div className="activity-dot" style={{ background: '#22c55e', color: '#22c55e' }} />
                 <div style={{ flex: 1 }}>
                   <div style={{ fontWeight: 600, fontSize: 14 }}>{j.title}</div>
                   <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{j.company}</div>
@@ -169,10 +169,10 @@ export default function Dashboard() {
             {stats.recent_events?.length === 0 && <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>No events yet.</p>}
             {stats.recent_events?.map((e, i) => (
               <div key={e.id} className="activity-item" style={{ animationDelay: `${i * 0.05}s` }}>
-                <div className="activity-dot" style={{ background: '#f59e0b', color: '#f59e0b' }} />
+                <div className="activity-dot" style={{ background: '#818cf8', color: '#818cf8' }} />
                 <div style={{ flex: 1 }}>
                   <div style={{ fontWeight: 600, fontSize: 14 }}>{e.name}</div>
-                  <div style={{ fontSize: 12, color: 'var(--accent-orange)' }}>{e.date}</div>
+                  <div style={{ fontSize: 12, color: 'var(--accent-saffron)', opacity: 0.8 }}>{e.date}</div>
                 </div>
               </div>
             ))}

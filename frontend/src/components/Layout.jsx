@@ -2,7 +2,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useState } from 'react'
 
-const navItems = [
+const NAV_ITEMS = [
   { to: '/dashboard', icon: '🏠', label: 'Dashboard' },
   { to: '/alumni',    icon: '🎓', label: 'Alumni Network' },
   { to: '/jobs',      icon: '💼', label: 'Jobs' },
@@ -10,13 +10,19 @@ const navItems = [
   { to: '/messages',  icon: '💬', label: 'Messages' },
   { to: '/chat',      icon: '🤖', label: 'AI Assistant' },
   { to: '/resume',    icon: '📄', label: 'Resume AI' },
-  { to: '/admin',     icon: '⚙️', label: 'Admin' },
+]
+
+// Admin-only nav items — only rendered when role === 'admin'
+const ADMIN_NAV = [
+  { to: '/admin', icon: '⚙️', label: 'Admin Panel', adminOnly: true },
 ]
 
 export default function Layout() {
-  const { email, logout } = useAuth()
+  const { email, role, logout } = useAuth()
   const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  const isAdmin = role === 'admin'
 
   const handleLogout = () => {
     logout()
@@ -25,10 +31,12 @@ export default function Layout() {
 
   const closeSidebar = () => setSidebarOpen(false)
 
+  const allNavItems = isAdmin ? [...NAV_ITEMS, ...ADMIN_NAV] : NAV_ITEMS
+
   return (
     <div className="layout">
       {/* Mobile hamburger */}
-      <button className="mobile-menu-btn" onClick={() => setSidebarOpen(!sidebarOpen)}>
+      <button className="mobile-menu-btn" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Toggle menu">
         {sidebarOpen ? '✕' : '☰'}
       </button>
 
@@ -42,8 +50,11 @@ export default function Layout() {
           <span>AlumniSphere</span>
         </div>
 
+        {/* India flag accent stripe */}
+        <div className="india-stripe" aria-hidden="true" />
+
         <nav>
-          {navItems.map(({ to, icon, label }) => (
+          {allNavItems.map(({ to, icon, label }) => (
             <NavLink
               key={to}
               to={to}
@@ -52,6 +63,7 @@ export default function Layout() {
             >
               <span className="nav-icon">{icon}</span>
               {label}
+              {to === '/admin' && <span className="badge badge-saffron" style={{ marginLeft: 'auto', fontSize: 9 }}>ADMIN</span>}
             </NavLink>
           ))}
         </nav>
@@ -59,11 +71,13 @@ export default function Layout() {
         <div className="sidebar-footer">
           <div className="sidebar-user">
             <div className="user-avatar">{email?.[0]?.toUpperCase() || 'U'}</div>
-            <div>
-              <span className="user-email">{email}</span>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div className="user-email">{email}</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 2 }}>
                 <span className="status-dot online" />
-                <span style={{ fontSize: 10, color: 'var(--text-dim)' }}>Online</span>
+                <span style={{ fontSize: 10, color: 'var(--text-dim)' }}>
+                  {isAdmin ? '⚙️ Admin' : '● Online'}
+                </span>
               </div>
             </div>
           </div>
